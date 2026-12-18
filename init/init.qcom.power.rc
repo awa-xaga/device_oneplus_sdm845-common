@@ -26,7 +26,7 @@
 #
 
 on early-init
-    write /proc/sys/kernel/sched_boost 1
+    write /proc/sys/walt/sched_boost 1
 
 on init
     # Boot time FS tune
@@ -89,29 +89,35 @@ on enable-low-power
     write /proc/irq/default_smp_affinity "f"
 
     # Core control parameters
+    write /sys/devices/system/cpu/cpu0/core_ctl/enable 0
     write /sys/devices/system/cpu/cpu4/core_ctl/min_cpus 2
     write /sys/devices/system/cpu/cpu4/core_ctl/busy_up_thres 60
     write /sys/devices/system/cpu/cpu4/core_ctl/busy_down_thres 30
     write /sys/devices/system/cpu/cpu4/core_ctl/offline_delay_ms 100
-    write /sys/devices/system/cpu/cpu4/core_ctl/is_big_cluster 1
     write /sys/devices/system/cpu/cpu4/core_ctl/task_thres 4
 
     # Setting b.L scheduler parameters
-    write /proc/sys/kernel/sched_upmigrate 95
-    write /proc/sys/kernel/sched_downmigrate 85
-    write /proc/sys/kernel/sched_group_upmigrate 100
-    write /proc/sys/kernel/sched_group_downmigrate 95
-    write /proc/sys/kernel/sched_walt_rotate_big_tasks 1
+    write /proc/sys/walt/sched_upmigrate 95
+    write /proc/sys/walt/sched_downmigrate 85
+    write /proc/sys/walt/sched_group_upmigrate 100
+    write /proc/sys/walt/sched_group_downmigrate 95
+    write /proc/sys/walt/sched_walt_rotate_big_tasks 1
+    write /proc/sys/walt/walt_low_latency_task_threshold 325
+    write /proc/sys/walt/sched_cluster_util_thres_pct 40
+    write /proc/sys/walt/sched_idle_enough 30
+    write /proc/sys/walt/sched_ed_boost 10
 
     # Configure governor settings for little cluster
-    write /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor schedutil
-    write /sys/devices/system/cpu/cpu0/cpufreq/schedutil/up_rate_limit_us 500
-    write /sys/devices/system/cpu/cpu0/cpufreq/schedutil/down_rate_limit_us 20000
+    write /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor walt
+    write /sys/devices/system/cpu/cpu0/cpufreq/walt/up_rate_limit_us 500
+    write /sys/devices/system/cpu/cpu0/cpufreq/walt/down_rate_limit_us 20000
+    write /sys/devices/system/cpu/cpu0/cpufreq/walt/pl 1
 
     # Configure governor settings for big cluster
-    write /sys/devices/system/cpu/cpu4/cpufreq/scaling_governor schedutil
-    write /sys/devices/system/cpu/cpu4/cpufreq/schedutil/up_rate_limit_us 500
-    write /sys/devices/system/cpu/cpu4/cpufreq/schedutil/down_rate_limit_us 20000
+    write /sys/devices/system/cpu/cpu4/cpufreq/scaling_governor walt
+    write /sys/devices/system/cpu/cpu4/cpufreq/walt/up_rate_limit_us 500
+    write /sys/devices/system/cpu/cpu4/cpufreq/walt/down_rate_limit_us 20000
+    write /sys/devices/system/cpu/cpu4/cpufreq/walt/pl 1
 
     # Enable oom_reaper
     write /sys/module/lowmemorykiller/parameters/oom_reaper 1
@@ -161,13 +167,8 @@ on enable-low-power
     write /dev/blkio/blkio.group_idle 2000
     write /dev/blkio/background/blkio.group_idle 0
 
-    # Set default schedTune value for foreground/top-app
-    write /dev/stune/foreground/schedtune.prefer_idle 1
-    write /dev/stune/top-app/schedtune.boost 10
-    write /dev/stune/top-app/schedtune.prefer_idle 1
-
     # Turn off scheduler boost at the end
-    write /proc/sys/kernel/sched_boost 0
+    write /proc/sys/walt/sched_boost 0
 
     # Disable CPU Retention
     write /sys/module/lpm_levels/L3/cpu0/ret/idle_enabled "N"
