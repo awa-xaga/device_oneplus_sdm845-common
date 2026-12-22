@@ -390,7 +390,7 @@ vendor/bin/hw/android.hardware.gatekeeper@1.0-service-qti
 vendor/etc/init/android.hardware.gatekeeper@1.0-service-qti.rc
 vendor/lib64/hw/android.hardware.gatekeeper@1.0-impl-qti.so
 
-# Graphics (Adreno) - from FP4 - FP4.SREL.15.19.2.20260706144009
+# Graphics (Adreno 32-bit) - from FP4 - FP4.SREL.15.19.2.20260706144009
 vendor/lib/egl/eglSubDriverAndroid.so|1a1c287a32095bede1cd199594cb7fb89c1c15d0
 vendor/lib/egl/libEGL_adreno.so;SYMLINK=vendor/lib/libEGL_adreno.so|2b96d33f61340c391cc2a6c503bff6b12f2659ed
 vendor/lib/egl/libGLESv1_CM_adreno.so|64b58204e029c848e35f50ad163952db497ea90f
@@ -408,23 +408,23 @@ vendor/lib/libgpudataproducer.so|cb349f153e60816e0ffd0b98ff3fcf7a5fd45bea
 vendor/lib/libgsl.so|ad08eba788a10b779c99932b2ed681c9f24d4513
 vendor/lib/libllvm-glnext.so|478b2be78ee811a1cfc7982d1faec67d750609b0
 vendor/lib/libllvm-qcom.so|d388b406e516b44b92a1220bca0a9bd679c17723
-vendor/lib64/egl/eglSubDriverAndroid.so|0e0c4a1d9462c15e2b14d03b66bed51e85bd9e27
-vendor/lib64/egl/libEGL_adreno.so;SYMLINK=vendor/lib64/libEGL_adreno.so|59cb197303a0374b11e9db751052a4e2fbfae7c4
-vendor/lib64/egl/libGLESv1_CM_adreno.so|d22773a61614ac71cf68d874db66bbe7739761ce
-vendor/lib64/egl/libGLESv2_adreno.so;SYMLINK=vendor/lib64/libGLESv2_adreno.so|70af2c39639f3b3f7f5e04ea348077a779044d2e
-vendor/lib64/egl/libq3dtools_adreno.so;SYMLINK=vendor/lib64/libq3dtools_adreno.so|36e22b1fbbe09fbd6fff491f07593a987f847fdd
-vendor/lib64/egl/libq3dtools_esx.so|094e10fb5cefa97da74323875886f6239c7d51ae
-vendor/lib64/libC2D2.so|2f5bb4e82006bcc854aa468126bd3fffab339f67
-vendor/lib64/libCB.so|c4c0cfca623ee2012a0ffacaa64cf7ed7c00b155
-vendor/lib64/libOpenCL.so|45636bb7368df69622b76059289e784a1cc93cc8
-vendor/lib64/libVkLayer_q3dtools.so|dfb1b5332522f8283a1b68dda38fadee14613318
-vendor/lib64/libadreno_app_profiles.so|d125c329c9d0f5612da456b2d1d58b5436084282
-vendor/lib64/libadreno_utils.so|978b732c30c88d1903a811893955504809cdd2da
-vendor/lib64/libc2d30_bltlib.so|3cf4e37f2c36fe25eeb8da60474c2274e7bd7ebf
-vendor/lib64/libgpudataproducer.so|8534643eab7b8e564a98173ba02090a512e1aecc
-vendor/lib64/libgsl.so|06bf3d0a243f0ad0238ff390d3489fc8c6566f63
-vendor/lib64/libllvm-glnext.so|cb98f1c1530ee095c181448528eaf00f2aa21f8a
-vendor/lib64/libllvm-qcom.so|bcdea86b90c88d376d18c5dc10d802dd060457f2
+
+# Graphics (Adreno 64-bit) - from OnePlus 11 - OOS 11.H.17
+vendor/lib64/egl/eglSubDriverAndroid.so|8a48c1876664f4ae4140135ceb230f8f71d9b52f
+vendor/lib64/egl/libEGL_adreno.so;SYMLINK=vendor/lib64/libEGL_adreno.so|ce33bcc13fc569de45b624cea75d25142710834a
+vendor/lib64/egl/libGLESv1_CM_adreno.so|f3b231b22c5a7f66e16937b873fbf260f730f1f7
+vendor/lib64/egl/libGLESv2_adreno.so;SYMLINK=vendor/lib64/libGLESv2_adreno.so|b9a51c56c81db5dc7f9d602bca3bf74915de541a
+vendor/lib64/egl/libq3dtools_adreno.so;SYMLINK=vendor/lib64/libq3dtools_adreno.so|2a15f0e18e769d67e7f320d7b70c672ba6b06a40
+vendor/lib64/egl/libq3dtools_esx.so|aaadfe1a0ed6da32766b88a832cf573f79558b23
+vendor/lib64/libCB.so|e4b1bb051dedc56bd55c3e7ad40f91fb6fa3056f
+vendor/lib64/libOpenCL.so|3a75415c2b091c55632d03ec993e29910f982ae4
+vendor/lib64/libadreno_app_profiles.so|d185b5101494271a1e43df01fb4322df4a0f7bbf
+vendor/lib64/libadreno_utils.so|c64f624adfc41cb9039b699bb7a6fcc0779637c4
+vendor/lib64/libgpudataproducer.so|e7c0f13f9ef830aaf103e937f4026121a3fc18cf
+vendor/lib64/libgsl.so|b255dbd31d86330d559db1b0ac71867e2197979d
+vendor/lib64/libllvm-glnext.so|28b92b02548dc97fe04bb7794a016144a54b7984
+vendor/lib64/libllvm-qcom.so|f4fb24118e4a287e76f18e87ac371bd8e59ed217
+vendor/lib64/libllvm-qgl.so|4c154a86e145182acfef094a394e18e89b43b696
 
 # Graphics (Adreno firmware)
 vendor/firmware/a630_gmu.bin
@@ -435,9 +435,11 @@ vendor/firmware/a630_zap.b02
 vendor/firmware/a630_zap.elf
 vendor/firmware/a630_zap.mdt
 
-# Graphics (Vulkan) - from FP4 - FP4.SREL.15.19.2.20260706144009
+# Graphics (Vulkan 32-bit) - from FP4 - FP4.SREL.15.19.2.20260706144009
 vendor/lib/hw/vulkan.adreno.so|3867df4357444122394a0f2dca8c06026aee7726
-vendor/lib64/hw/vulkan.adreno.so|975b742ff3557f87c28d89e9f4c84f8bdfba9166
+
+# Graphics (Vulkan 64-bit) - from OnePlus 11 - OOS 11.H.17
+vendor/lib64/hw/vulkan.adreno.so|b861c8a4fe376815520c49e13cdab5833ed746f7
 
 # GNSS
 vendor/bin/hw/android.hardware.gnss@2.1-service-qti
