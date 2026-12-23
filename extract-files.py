@@ -54,6 +54,19 @@ blob_fixups: blob_fixups_user_type = {
         .add_needed('libgui_shim.so'),
     'system_ext/lib64/libwfdservice.so': blob_fixup()
         .replace_needed('android.media.audio.common.types-V4-cpp.so', 'android.media.audio.common.types-V5-cpp.so'),
+    'vendor/bin/thermal-engine': blob_fixup()
+        .binary_regex_replace(
+            b'/sys/class/thermal/thermal_zone68/temp',
+            b'/sys/class/thermal/thermal_zone25/temp',
+        )
+        .binary_regex_replace(
+            b'/sys/class/thermal/thermal_zone66/temp',
+            b'/sys/class/thermal/thermal_zone23/temp',
+        )
+        .binary_regex_replace(
+            b'/sys/class/thermal/thermal_zone65/temp',
+            b'/sys/class/thermal/thermal_zone22/temp',
+        ),
     'vendor/etc/wfdconfig.xml': blob_fixup()
         .regex_replace('<AudioStreamInSuspend>0</AudioStreamInSuspend>', '<AudioStreamInSuspend>1</AudioStreamInSuspend>'),
     'vendor/lib/libVDBlurlessAPI_v2.so': blob_fixup()
